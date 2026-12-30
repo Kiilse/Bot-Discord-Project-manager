@@ -1,0 +1,14 @@
+# The default rules miss the two secrets this project handles most.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "discord-bot-token"
+description = "Discord bot token"
+regex = '''\b[MNO][A-Za-z\d_-]{23,27}\.[A-Za-z\d_-]{6}\.[A-Za-z\d_-]{27,40}\b'''
+
+[[rules]]
+id = "discord-webhook-url"
+description = "Discord webhook URL: whoever has it can post"
+regex = '''(?i)discord(?:app)?\.com/api/(?:v\d+/)?webhooks/\d{17,20}/[\w-]{60,80}'''
+keywords = ["webhooks"]

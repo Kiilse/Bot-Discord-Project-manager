@@ -1,0 +1,12 @@
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+.idea/
+.vscode/
+
+# Secrets stay out of Git
+.env
+.env.*
+appsettings.*.local.json

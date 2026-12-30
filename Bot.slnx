@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bot.Adapters/Bot.Adapters.csproj" />
+    <Project Path="src/Bot.Core/Bot.Core.csproj" />
+    <Project Path="src/Bot.Setup/Bot.Setup.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Bot.Core.Tests/Bot.Core.Tests.csproj" />
+  </Folder>
+</Solution>

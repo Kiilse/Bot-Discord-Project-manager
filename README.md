@@ -3,3 +3,16 @@
 A bot that manages one private Discord server for a small dev group. AI agents pick from actions coded in this repo, a human approves, the bot executes and keeps a trace. Agents never send code.
 
 Status: phase 1 (setup CLI) in progress. Project rules are in [CLAUDE.md](CLAUDE.md).
+
+## Build and test
+
+Requires the .NET 10 SDK.
+
+```bash
+dotnet build
+dotnet test
+```
+
+CI also checks formatting and scans the whole Git history for secrets, including Discord bot tokens and webhook URLs.
+
+Decisions are recorded in [docs/adr](docs/adr). Licence: [MIT](LICENSE).
