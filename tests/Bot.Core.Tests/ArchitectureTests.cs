@@ -15,7 +15,7 @@ public class ArchitectureTests
     [Fact]
     public void Core_project_file_references_nothing()
     {
-        var project = XDocument.Load(Path.Combine(FindRepositoryRoot(), "src", "Bot.Core", "Bot.Core.csproj"));
+        var project = XDocument.Load(RepositoryFiles.PathTo("src", "Bot.Core", "Bot.Core.csproj"));
 
         var references = project.Descendants()
             .Where(e => e.Name.LocalName is "ProjectReference" or "PackageReference" or "FrameworkReference" or "Reference")
@@ -35,16 +35,5 @@ public class ArchitectureTests
             .HaveFullNameMatching(@"^(Discord|System\.Net|System\.Data|Microsoft\.Data|Microsoft\.EntityFrameworkCore)\.")
             .WithoutRequiringPositiveResults()
             .Check(core);
-    }
-
-    private static string FindRepositoryRoot()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Bot.slnx")))
-        {
-            directory = directory.Parent;
-        }
-
-        return directory?.FullName ?? throw new InvalidOperationException("Bot.slnx not found above the test directory.");
     }
 }

@@ -1,45 +1,19 @@
-using System.Globalization;
-using System.Text;
 using System.Text.Json;
 
 namespace Bot.Core;
 
 public sealed class CreateCategory : IBotAction
 {
-    private const int MaxNameLength = 100;
-
-    // Strict rejects unknown fields, duplicate fields, missing fields and nulls.
-    private static readonly JsonSerializerOptions StrictJson = new(JsonSerializerOptions.Strict)
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-    };
-
     private CreateCategory(string name) => Name = name;
 
     public string Name { get; }
 
     public RiskLevel Risk => RiskLevel.Write;
 
-    public static Result<CreateCategory> Create(string name)
-    {
-        if (name.Length is 0 or > MaxNameLength)
-        {
-            return Result<CreateCategory>.Failure($"Le nom de la catégorie doit faire entre 1 et {MaxNameLength} caractères.");
-        }
-
-        // With spaces around it, the name could differ from the one Discord stores, and the next run would create a duplicate.
-        if (name != name.Trim())
-        {
-            return Result<CreateCategory>.Failure("Le nom de la catégorie ne doit pas commencer ni finir par une espace.");
-        }
-
-        if (name.EnumerateRunes().Any(IsInvisible))
-        {
-            return Result<CreateCategory>.Failure("Le nom de la catégorie contient un caractère invisible interdit.");
-        }
-
-        return Result<CreateCategory>.Success(new CreateCategory(name));
-    }
+    public static Result<CreateCategory> Create(string name) =>
+        DiscordName.FindError(name) is { } error
+            ? Result<CreateCategory>.Failure($"Le nom de la catégorie {error}")
+            : Result<CreateCategory>.Success(new CreateCategory(name));
 
     internal static Result<IBotAction> FromJson(JsonElement json)
     {
@@ -51,7 +25,7 @@ public sealed class CreateCategory : IBotAction
         Parameters parameters;
         try
         {
-            parameters = json.Deserialize<Parameters>(StrictJson)!;
+            parameters = json.Deserialize<Parameters>(StrictJson.Options)!;
         }
         catch (JsonException)
         {
@@ -102,13 +76,6 @@ public sealed class CreateCategory : IBotAction
         Result<IBotAction>.Failure("Paramètres invalides : un seul champ texte est attendu, « name ».");
 
     private string AlreadyExists => $"La catégorie « {Name} » existe déjà : aucun changement.";
-
-    // These characters can make the approver read something else than what will be created.
-    private static bool IsInvisible(Rune character) => Rune.GetUnicodeCategory(character)
-        is UnicodeCategory.Control
-        or UnicodeCategory.Format
-        or UnicodeCategory.LineSeparator
-        or UnicodeCategory.ParagraphSeparator;
 
     private sealed record Parameters(string Name);
 }
