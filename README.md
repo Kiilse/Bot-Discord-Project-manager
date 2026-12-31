@@ -12,7 +12,41 @@ Agents can only ask for the actions in this table. Anything else is rejected.
 |---|---|---|
 | `create_category` | `name`: 1 to 100 characters, no surrounding spaces, no invisible characters | Write |
 
-No command runs them yet: the CLI comes in a later ticket.
+## Setup CLI
+
+The CLI compares the Discord server with the configuration and prints what it would create. For now it only handles categories, and it cannot write.
+
+### Prepare Discord
+
+1. Use a **test server**, with Community enabled in its settings. Forums need it.
+2. In the [Discord developer portal](https://discord.com/developers/applications), create an application with a bot. Do not enable any privileged intent.
+3. Invite the bot with this link, after replacing `APPLICATION_ID`:
+   `https://discord.com/oauth2/authorize?client_id=APPLICATION_ID&scope=bot&permissions=378225560592`
+
+The link asks for these permissions: View Channels, Send Messages, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Channels, Manage Roles. [ADR-0001](docs/adr/0001-phase-1-decisions.md) gives the reasons.
+
+### Run it
+
+| Variable | Content |
+|---|---|
+| `DISCORD_BOT_TOKEN` | Bot token. Secret: never commit it or paste it in a chat |
+| `DISCORD_SERVER_ID` | Server ID: enable Developer Mode in Discord, right-click the server, Copy Server ID |
+
+PowerShell 7 (the token is typed hidden, and stays out of the history):
+
+```powershell
+$env:DISCORD_BOT_TOKEN = Read-Host -MaskInput "Token"
+$env:DISCORD_SERVER_ID = "YOUR_SERVER_ID"
+dotnet run --project src/Bot.Setup
+```
+
+Bash:
+
+```bash
+read -rs DISCORD_BOT_TOKEN && export DISCORD_BOT_TOKEN
+export DISCORD_SERVER_ID=YOUR_SERVER_ID
+dotnet run --project src/Bot.Setup
+```
 
 ## Server configuration
 

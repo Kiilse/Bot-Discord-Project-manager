@@ -6,4 +6,7 @@
     <ProjectReference Include="../Bot.Adapters/Bot.Adapters.csproj" />
     <ProjectReference Include="../Bot.Core/Bot.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="server.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
