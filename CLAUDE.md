@@ -114,6 +114,7 @@ Versions checked on 2026-12-30.
 | Storage (phase 2) | SQLite with EF Core | One process, low volume, no server to run |
 | Logs | `ILogger`, structured | Built in |
 | Tests | xUnit v3, NSubstitute, Shouldly, ArchUnitNET | Same as daily-system (ADR-017) |
+| Coverage | coverlet.MTP | MIT licence, maintained (ADR-0002) |
 
 ### Decisions still open
 

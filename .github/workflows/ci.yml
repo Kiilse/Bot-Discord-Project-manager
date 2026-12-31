@@ -22,7 +22,8 @@ jobs:
           global-json-file: global.json
       - run: dotnet build --configuration Release
       - run: dotnet format --verify-no-changes --no-restore
-      - run: dotnet test --configuration Release --no-build
+      - run: dotnet test --configuration Release --no-build --coverlet --coverlet-output-format cobertura
+      - run: .github/check-coverage.sh
 
   secret-scan:
     runs-on: ubuntu-latest
