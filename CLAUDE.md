@@ -105,7 +105,7 @@ docs/adr/
 
 ## 5. Stack
 
-Versions checked on 2026-12-28. Check again when creating the repo.
+Versions checked on 2026-12-30.
 
 | Need | Default | Why |
 |---|---|---|
@@ -121,8 +121,8 @@ Propose an ADR and wait for my answer. Do not decide alone.
 
 - How agents reach the bot. Starting point: HTTP endpoint on localhost or a private network, one key per agent, keys stored hashed.
 - Hosting
-- Where tickets live for this repo. Do not assume GitHub Issues.
-- Repo visibility and licence
+
+Decisions already made are in `docs/adr/`. Tickets are GitHub Issues.
 
 ## 6. Discord rules
 
@@ -137,7 +137,7 @@ Propose an ADR and wait for my answer. Do not decide alone.
 - Reject any interaction from another server.
 - Develop against a test server, never the real one.
 
-Bot permissions: View Channels, Send Messages, Manage Channels, Manage Roles, Manage Webhooks. Remove Manage Webhooks after setup if nothing uses it.
+Bot permissions: View Channels, Send Messages, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Channels, Manage Roles. The thread permissions let the bot deny them in read-only channels (ADR-0001).
 
 ## 7. Target server (phase 1)
 
