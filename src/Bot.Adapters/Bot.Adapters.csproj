@@ -1,5 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Discord.Net.Rest" Version="3.20.2" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../Bot.Core/Bot.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Bot.Adapters.Tests" />
   </ItemGroup>
 </Project>

@@ -5,6 +5,7 @@
     <Project Path="src/Bot.Setup/Bot.Setup.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Bot.Adapters.Tests/Bot.Adapters.Tests.csproj" />
     <Project Path="tests/Bot.Core.Tests/Bot.Core.Tests.csproj" />
   </Folder>
 </Solution>
