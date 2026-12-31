@@ -1,0 +1,50 @@
+{
+  "categories": [
+    {
+      "key": "ACCUEIL",
+      "name": "📌 ACCUEIL",
+      "channels": [
+        { "name": "lisez-moi", "type": "text", "readOnly": true },
+        { "name": "annonces", "type": "text", "readOnly": true }
+      ]
+    },
+    {
+      "key": "QUOTIDIEN",
+      "name": "💬 QUOTIDIEN",
+      "channels": [
+        { "name": "general", "type": "text" },
+        { "name": "check-in", "type": "text" }
+      ]
+    },
+    {
+      "key": "PARTAGE",
+      "name": "🧠 PARTAGE",
+      "channels": [
+        {
+          "name": "projets",
+          "type": "forum",
+          "tags": ["idée", "validée", "en cours", "en pause", "terminé", "abandonnée"]
+        },
+        {
+          "name": "ressources",
+          "type": "forum",
+          "tags": ["backend", "front", "devops", "ia", "carrière", "débutant", "avancé"]
+        },
+        { "name": "entraide", "type": "forum", "tags": ["ouvert", "résolu"] }
+      ]
+    },
+    {
+      "key": "LOGGER",
+      "name": "📡 LOGGER",
+      "channels": [
+        { "name": "alertes", "type": "text", "readOnly": true },
+        { "name": "github", "type": "text", "readOnly": true }
+      ]
+    },
+    {
+      "key": "VOCAL",
+      "name": "🔊 VOCAL",
+      "channels": [{ "name": "Travail en commun", "type": "voice" }]
+    }
+  ]
+}
